@@ -23,13 +23,17 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _payPalClient.configure("SAMPLE_CLIENT_ID");
-    _payPalClient.launchPayPal(PayPalWebCheckoutRequest("SAMPLE_ORDER_ID"));
+    launchPayPal();
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
-  Future<void> initPlatformState() async {
-    String platformVersion;
+  Future<void> launchPayPal() async {
+    await _payPalClient.configure("SAMPLE_CLIENT_ID");
+    await _payPalClient.launchPayPal(
+      PayPalWebCheckoutRequest("SAMPLE_ORDER_ID"),
+    );
+
+    // String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     // We also handle the message potentially returning null.
     // try {
@@ -43,7 +47,7 @@ class _MyAppState extends State<MyApp> {
     // If the widget was removed from the tree while the asynchronous platform
     // message was in flight, we want to discard the reply rather than calling
     // setState to update our non-existent appearance.
-    if (!mounted) return;
+    // if (!mounted) return;
 
     // setState(() {
     //   _platformVersion = platformVersion;

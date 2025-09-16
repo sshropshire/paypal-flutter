@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:paypal_flutter/paypal_flutter.dart';
 
 import 'paypal_flutter_platform_interface.dart';
+import 'paypal_web_checkout_request.dart';
 
 /// An implementation of [PaypalFlutterPlatform] that uses method channels.
 class MethodChannelPaypalFlutter extends PaypalFlutterPlatform {
@@ -18,12 +20,16 @@ class MethodChannelPaypalFlutter extends PaypalFlutterPlatform {
   }
 
   @override
-  void configure(String clientId) {
-    methodChannel.invokeMethod<void>('configure', {'CLIENT_ID': clientId});
+  Future<void> configure(String clientId) {
+    return methodChannel.invokeMethod<void>('configure', {
+      'CLIENT_ID': clientId,
+    });
   }
 
   @override
-  void launchPayPal() {
-    methodChannel.invokeMethod<void>('launchPayPal');
+  Future<void> launchPayPal(PayPalWebCheckoutRequest request) {
+    return methodChannel.invokeMethod<void>('launchPayPal', {
+      'ORDER_ID': request.orderId,
+    });
   }
 }

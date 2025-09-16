@@ -32,15 +32,33 @@ class PaypalFlutterPlugin : FlutterPlugin, ActivityAware, MethodCallHandler {
     ) {
         Log.d("PayPal", "onMethodCall")
         Log.d("PayPal", "Activity ref: $activity")
-        if (call.method == "getPlatformVersion") {
-            result.success("Android ${android.os.Build.VERSION.RELEASE}")
-        } else if (call.method == "launchPayPal") {
-            Log.d("PayPal", "Launching PayPal!!!")
-        } else if (call.method == "configure") {
-            Log.d("PayPal", "Configuring PayPal!!!")
-        } else {
-            result.notImplemented()
+        call.method?.let { methodName ->
+            when (methodName) {
+                "launchPayPal" -> {
+                    call.argument<String>("ORDER_ID")?.let { orderId ->
+                        Log.d("PayPal", "Launch PayPal with order_id: $orderId")
+                    }
+                    result.success(null)
+                }
+                "configure" -> {
+                    call.argument<String>("CLIENT_ID")?.let { clientId ->
+                        Log.d("PayPal", "Configure with client_id: $clientId")
+                    }
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
         }
+
+//        if (call.method == "getPlatformVersion") {
+//            result.success("Android ${android.os.Build.VERSION.RELEASE}")
+//        } else if (call.method == "launchPayPal") {
+//            Log.d("PayPal", "Launching PayPal!!!")
+//        } else if (call.method == "configure") {
+//            Log.d("PayPal", "Configuring PayPal!!!")
+//        } else {
+//            result.notImplemented()
+//        }
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {

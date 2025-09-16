@@ -1,17 +1,15 @@
 import 'paypal_flutter_platform_interface.dart';
+import 'paypal_web_checkout_request.dart';
 
-class PayPalWebCheckoutRequest {
-  String orderId;
-  PayPalWebCheckoutRequest(this.orderId);
-}
+export 'paypal_web_checkout_request.dart';
 
 class PayPalClient {
-  void configure(String clientId) {
-    PaypalFlutterPlatform.instance.configure(clientId);
+  Future<void> configure(String clientId) {
+    return PaypalFlutterPlatform.instance.configure(clientId);
   }
 
-  void launchPayPal(PayPalWebCheckoutRequest request) {
-    PaypalFlutterPlatform.instance.launchPayPal();
+  Future<void> launchPayPal(PayPalWebCheckoutRequest request) {
+    return PaypalFlutterPlatform.instance.launchPayPal(request);
   }
 }
 

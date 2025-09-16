@@ -1,6 +1,7 @@
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'paypal_flutter_method_channel.dart';
+import 'paypal_web_checkout_request.dart';
 
 abstract class PaypalFlutterPlatform extends PlatformInterface {
   /// Constructs a PaypalFlutterPlatform.
@@ -23,11 +24,11 @@ abstract class PaypalFlutterPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  void configure(String clientId) {
+  Future<void> configure(String clientId) {
     throw UnimplementedError('configure() has not been implemented.');
   }
 
-  void launchPayPal() {
+  Future<void> launchPayPal(PayPalWebCheckoutRequest request) {
     throw UnimplementedError('launchPayPal() has not been implemented.');
   }
 
