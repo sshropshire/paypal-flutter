@@ -11,7 +11,14 @@ class MethodChannelPaypalFlutter extends PaypalFlutterPlatform {
 
   @override
   Future<String?> getPlatformVersion() async {
-    final version = await methodChannel.invokeMethod<String>('getPlatformVersion');
+    final version = await methodChannel.invokeMethod<String>(
+      'getPlatformVersion',
+    );
     return version;
+  }
+
+  @override
+  void launchPayPal() {
+    methodChannel.invokeMethod<void>('launchPayPal');
   }
 }

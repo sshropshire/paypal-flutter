@@ -12,6 +12,9 @@ public class PaypalFlutterPlugin: NSObject, FlutterPlugin {
     switch call.method {
     case "getPlatformVersion":
       result("iOS " + UIDevice.current.systemVersion)
+    case "launchPayPal":
+      print("Launching PayPal!!!")
+      result(nil)
     default:
       result(FlutterMethodNotImplemented)
     }
