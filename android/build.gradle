@@ -17,6 +17,7 @@ buildscript {
 allprojects {
     repositories {
         google()
+        mavenLocal()
         mavenCentral()
     }
 }
@@ -48,6 +49,8 @@ android {
     }
 
     dependencies {
+        implementation("com.paypal.android:paypal-web-payments:3.0.0-SNAPSHOT")
+
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.mockito:mockito-core:5.0.0")
     }
@@ -64,3 +67,4 @@ android {
         }
     }
 }
+

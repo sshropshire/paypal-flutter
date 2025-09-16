@@ -2,6 +2,10 @@ package com.paypal.paypal_flutter
 
 import android.app.Activity
 import android.util.Log
+import com.paypal.android.corepayments.CoreConfig
+import com.paypal.android.corepayments.Environment
+import com.paypal.android.paypalwebpayments.PayPalWebCheckoutClient
+import com.paypal.android.paypalwebpayments.PayPalWebCheckoutRequest
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -9,6 +13,8 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
+
+private const val URL_SCHEME = "com.paypal.android.flutter"
 
 /** PayPal */
 class PaypalFlutterPlugin : FlutterPlugin, ActivityAware, MethodCallHandler {
@@ -19,6 +25,7 @@ class PaypalFlutterPlugin : FlutterPlugin, ActivityAware, MethodCallHandler {
     private lateinit var channel: MethodChannel
 
     private var activity: Activity? = null
+    private var payPalClient: PayPalWebCheckoutClient? = null
 
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         Log.d("PayPal", "onAttachedToEngine")
@@ -36,29 +43,29 @@ class PaypalFlutterPlugin : FlutterPlugin, ActivityAware, MethodCallHandler {
             when (methodName) {
                 "launchPayPal" -> {
                     call.argument<String>("ORDER_ID")?.let { orderId ->
-                        Log.d("PayPal", "Launch PayPal with order_id: $orderId")
+                        activity?.let { activity ->
+                            val request = PayPalWebCheckoutRequest(orderId)
+                            payPalClient?.start(activity, request)
+                        }
+//                        Log.d("PayPal", "Launch PayPal with order_id: $orderId")
                     }
                     result.success(null)
                 }
+
                 "configure" -> {
                     call.argument<String>("CLIENT_ID")?.let { clientId ->
-                        Log.d("PayPal", "Configure with client_id: $clientId")
+                        activity?.applicationContext?.let { appContext ->
+                            val config = CoreConfig(clientId, environment = Environment.SANDBOX)
+                            payPalClient = PayPalWebCheckoutClient(appContext, config, URL_SCHEME)
+//                            Log.d("PayPal", "Configure with client_id: $clientId")
+                        }
                     }
                     result.success(null)
                 }
+
                 else -> result.notImplemented()
             }
         }
-
-//        if (call.method == "getPlatformVersion") {
-//            result.success("Android ${android.os.Build.VERSION.RELEASE}")
-//        } else if (call.method == "launchPayPal") {
-//            Log.d("PayPal", "Launching PayPal!!!")
-//        } else if (call.method == "configure") {
-//            Log.d("PayPal", "Configuring PayPal!!!")
-//        } else {
-//            result.notImplemented()
-//        }
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
