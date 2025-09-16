@@ -64,6 +64,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final responseJson = jsonDecode(response.body) as Map<String, dynamic>;
       final orderId = responseJson['id'] as String;
       print("Order Created with Id: $orderId");
+      _payPalClient.setListener((value) {
+        print("From Android!: $value");
+      });
+
       await _payPalClient.configure(CLIENT_ID);
       await _payPalClient.launchPayPal(PayPalWebCheckoutRequest(orderId));
     } else {

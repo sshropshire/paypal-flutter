@@ -35,4 +35,8 @@ abstract class PaypalFlutterPlatform extends PlatformInterface {
   Future<String?> getPlatformVersion() {
     throw UnimplementedError('platformVersion() has not been implemented.');
   }
+
+  void setListener(void Function(String value) callback) {
+    throw UnimplementedError('setListener() has not been implemented.');
+  }
 }

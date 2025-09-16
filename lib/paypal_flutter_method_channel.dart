@@ -32,4 +32,12 @@ class MethodChannelPaypalFlutter extends PaypalFlutterPlatform {
       'ORDER_ID': request.orderId,
     });
   }
+
+  @override
+  void setListener(void Function(String value) callback) {
+    methodChannel.setMethodCallHandler((call) async {
+      final method = call.method;
+      callback(method);
+    });
+  }
 }

@@ -11,6 +11,10 @@ class PayPalClient {
   Future<void> launchPayPal(PayPalWebCheckoutRequest request) {
     return PaypalFlutterPlatform.instance.launchPayPal(request);
   }
+
+  void setListener(void Function(String value) callback) {
+    PaypalFlutterPlatform.instance.setListener(callback);
+  }
 }
 
 class PaypalFlutter {
