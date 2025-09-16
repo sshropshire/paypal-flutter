@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:paypal_flutter/paypal_flutter.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -22,7 +23,8 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _payPalClient.launchPayPal();
+    _payPalClient.configure("SAMPLE_CLIENT_ID");
+    _payPalClient.launchPayPal(PayPalWebCheckoutRequest("SAMPLE_ORDER_ID"));
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.

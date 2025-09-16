@@ -23,6 +23,10 @@ abstract class PaypalFlutterPlatform extends PlatformInterface {
     _instance = instance;
   }
 
+  void configure(String clientId) {
+    throw UnimplementedError('configure() has not been implemented.');
+  }
+
   void launchPayPal() {
     throw UnimplementedError('launchPayPal() has not been implemented.');
   }

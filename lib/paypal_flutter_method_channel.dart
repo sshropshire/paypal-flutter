@@ -18,6 +18,11 @@ class MethodChannelPaypalFlutter extends PaypalFlutterPlatform {
   }
 
   @override
+  void configure(String clientId) {
+    methodChannel.invokeMethod<void>('configure', {'CLIENT_ID': clientId});
+  }
+
+  @override
   void launchPayPal() {
     methodChannel.invokeMethod<void>('launchPayPal');
   }
