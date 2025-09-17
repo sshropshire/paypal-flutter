@@ -6,16 +6,20 @@ import PackageDescription
 let package = Package(
     name: "paypal_flutter",
     platforms: [
-        .iOS("13.0")
+        .iOS("14.0")
     ],
     products: [
         .library(name: "paypal-flutter", targets: ["paypal_flutter"])
     ],
-    dependencies: [],
+    dependencies: [
+        .package(name: "PayPal", url: "https://github.com/paypal/paypal-ios.git", from: "2.0.0")
+    ],
     targets: [
         .target(
             name: "paypal_flutter",
-            dependencies: [],
+            dependencies: [
+                .product(name: "PayPalWebPayments", package: "PayPal")
+            ],
             resources: [
                 // If your plugin requires a privacy manifest, for example if it uses any required
                 // reason APIs, update the PrivacyInfo.xcprivacy file to describe your plugin's

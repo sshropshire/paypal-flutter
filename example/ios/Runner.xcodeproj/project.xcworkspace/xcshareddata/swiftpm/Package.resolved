@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "paypal-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/paypal/paypal-ios.git",
+      "state" : {
+        "revision" : "05582d305d28f97de7f700c4c33113031b43f6c8",
+        "version" : "2.0.0"
+      }
+    }
+  ],
+  "version" : 2
+}
