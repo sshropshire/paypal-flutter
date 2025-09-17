@@ -2,7 +2,6 @@ package com.paypal.paypal_flutter
 
 import android.app.Activity
 import android.content.Intent
-import android.util.Log
 import com.paypal.android.corepayments.CoreConfig
 import com.paypal.android.corepayments.Environment
 import com.paypal.android.paypalwebpayments.PayPalPresentAuthChallengeResult
@@ -11,6 +10,7 @@ import com.paypal.android.paypalwebpayments.PayPalWebCheckoutFinishStartResult
 import com.paypal.android.paypalwebpayments.PayPalWebCheckoutRequest
 import com.paypal.flutter.android.PayPalFlutterApi
 import com.paypal.flutter.android.PayPalHostApi
+import com.paypal.flutter.android.PayPalWebCheckoutSuccess
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -68,7 +68,8 @@ class PaypalFlutterPlugin : FlutterPlugin, ActivityAware, PluginRegistry.NewInte
                 is PayPalWebCheckoutFinishStartResult.Success -> {
                     // TODO: investigate Event Streams since we dont need the result
                     // Ref: https://github.com/flutter/packages/blob/main/packages/pigeon/example/README.md#event-channel-example
-                    payPalFlutterApi?.onPayPalResult {
+                    val result = finishResult.run { PayPalWebCheckoutSuccess(orderId, payerId) }
+                    payPalFlutterApi?.onPayPalResult(result) {
                         // do nothing; we won't need a result
                     }
                 }

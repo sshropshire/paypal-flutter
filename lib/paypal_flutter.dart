@@ -2,7 +2,7 @@ import 'pigeon.dart';
 export 'pigeon.dart' hide PayPalHostApi, PayPalFlutterApi;
 
 // Ref: https://stackoverflow.com/a/26749379
-typedef PayPalResultCallback = void Function(String message);
+typedef PayPalResultCallback = void Function(PayPalWebCheckoutResult message);
 
 class PayPalClient implements PayPalFlutterApi {
   PayPalHostApi hostApi = PayPalHostApi();
@@ -23,9 +23,7 @@ class PayPalClient implements PayPalFlutterApi {
   }
 
   @override
-  void onPayPalResult() {
-    callback?.call(
-      "Hola from the SDK! This method is proxied by the SDK from the native layer",
-    );
+  void onPayPalResult(PayPalWebCheckoutResult result) {
+    callback?.call(result);
   }
 }

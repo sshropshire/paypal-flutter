@@ -108,12 +108,53 @@ data class PayPalWebCheckoutRequest (
 
   override fun hashCode(): Int = toList().hashCode()
 }
+
+/**
+ * Generated class from Pigeon that represents data sent in messages.
+ * This class should not be extended by any user class outside of the generated file.
+ */
+sealed class PayPalWebCheckoutResult 
+/** Generated class from Pigeon that represents data sent in messages. */
+data class PayPalWebCheckoutSuccess (
+  val orderId: String? = null,
+  val payerId: String? = null
+) : PayPalWebCheckoutResult()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): PayPalWebCheckoutSuccess {
+      val orderId = pigeonVar_list[0] as String?
+      val payerId = pigeonVar_list[1] as String?
+      return PayPalWebCheckoutSuccess(orderId, payerId)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      orderId,
+      payerId,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other !is PayPalWebCheckoutSuccess) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    return PigeonPigeonUtils.deepEquals(toList(), other.toList())  }
+
+  override fun hashCode(): Int = toList().hashCode()
+}
 private open class PigeonPigeonCodec : StandardMessageCodec() {
   override fun readValueOfType(type: Byte, buffer: ByteBuffer): Any? {
     return when (type) {
       129.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           PayPalWebCheckoutRequest.fromList(it)
+        }
+      }
+      130.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          PayPalWebCheckoutSuccess.fromList(it)
         }
       }
       else -> super.readValueOfType(type, buffer)
@@ -123,6 +164,10 @@ private open class PigeonPigeonCodec : StandardMessageCodec() {
     when (value) {
       is PayPalWebCheckoutRequest -> {
         stream.write(129)
+        writeValue(stream, value.toList())
+      }
+      is PayPalWebCheckoutSuccess -> {
+        stream.write(130)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -191,12 +236,12 @@ class PayPalFlutterApi(private val binaryMessenger: BinaryMessenger, private val
       PigeonPigeonCodec()
     }
   }
-  fun onPayPalResult(callback: (Result<Unit>) -> Unit)
+  fun onPayPalResult(resultArg: PayPalWebCheckoutResult, callback: (Result<Unit>) -> Unit)
 {
     val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
     val channelName = "dev.flutter.pigeon.paypal_flutter.PayPalFlutterApi.onPayPalResult$separatedMessageChannelSuffix"
     val channel = BasicMessageChannel<Any?>(binaryMessenger, channelName, codec)
-    channel.send(null) {
+    channel.send(listOf(resultArg)) {
       if (it is List<*>) {
         if (it.size > 1) {
           callback(Result.failure(FlutterError(it[0] as String, it[1] as String, it[2] as String?)))

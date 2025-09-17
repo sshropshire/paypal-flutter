@@ -80,6 +80,55 @@ class PayPalWebCheckoutRequest {
 ;
 }
 
+sealed class PayPalWebCheckoutResult {
+}
+
+class PayPalWebCheckoutSuccess extends PayPalWebCheckoutResult {
+  PayPalWebCheckoutSuccess({
+    this.orderId,
+    this.payerId,
+  });
+
+  String? orderId;
+
+  String? payerId;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      orderId,
+      payerId,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static PayPalWebCheckoutSuccess decode(Object result) {
+    result as List<Object?>;
+    return PayPalWebCheckoutSuccess(
+      orderId: result[0] as String?,
+      payerId: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! PayPalWebCheckoutSuccess || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(encode(), other.encode());
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => Object.hashAll(_toList())
+;
+}
+
 
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
@@ -91,6 +140,9 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is PayPalWebCheckoutRequest) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
+    }    else if (value is PayPalWebCheckoutSuccess) {
+      buffer.putUint8(130);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -101,6 +153,8 @@ class _PigeonCodec extends StandardMessageCodec {
     switch (type) {
       case 129: 
         return PayPalWebCheckoutRequest.decode(readValue(buffer)!);
+      case 130: 
+        return PayPalWebCheckoutSuccess.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -170,7 +224,7 @@ class PayPalHostApi {
 abstract class PayPalFlutterApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
-  void onPayPalResult();
+  void onPayPalResult(PayPalWebCheckoutResult result);
 
   static void setUp(PayPalFlutterApi? api, {BinaryMessenger? binaryMessenger, String messageChannelSuffix = '',}) {
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
@@ -182,8 +236,14 @@ abstract class PayPalFlutterApi {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
+          assert(message != null,
+          'Argument for dev.flutter.pigeon.paypal_flutter.PayPalFlutterApi.onPayPalResult was null.');
+          final List<Object?> args = (message as List<Object?>?)!;
+          final PayPalWebCheckoutResult? arg_result = (args[0] as PayPalWebCheckoutResult?);
+          assert(arg_result != null,
+              'Argument for dev.flutter.pigeon.paypal_flutter.PayPalFlutterApi.onPayPalResult was null, expected non-null PayPalWebCheckoutResult.');
           try {
-            api.onPayPalResult();
+            api.onPayPalResult(arg_result!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);

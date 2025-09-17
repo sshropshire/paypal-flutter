@@ -65,7 +65,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final orderId = responseJson['id'] as String;
       print("Order Created with Id: $orderId");
       _payPalClient.setCallback((value) {
-        print("From SDK!: $value");
+        switch (value) {
+          case PayPalWebCheckoutSuccess(payerId: var payerId):
+            print("Order Success! OrderId: $orderId PayerId: $payerId");
+        }
       });
 
       await _payPalClient.configure(CLIENT_ID);

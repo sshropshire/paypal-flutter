@@ -157,11 +157,48 @@ struct PayPalWebCheckoutRequest: Hashable {
   }
 }
 
+/// Generated class from Pigeon that represents data sent in messages.
+/// This protocol should not be extended by any user class outside of the generated file.
+protocol PayPalWebCheckoutResult {
+
+}
+
+/// Generated class from Pigeon that represents data sent in messages.
+struct PayPalWebCheckoutSuccess: PayPalWebCheckoutResult {
+  var orderId: String? = nil
+  var payerId: String? = nil
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> PayPalWebCheckoutSuccess? {
+    let orderId: String? = nilOrValue(pigeonVar_list[0])
+    let payerId: String? = nilOrValue(pigeonVar_list[1])
+
+    return PayPalWebCheckoutSuccess(
+      orderId: orderId,
+      payerId: payerId
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      orderId,
+      payerId,
+    ]
+  }
+  static func == (lhs: PayPalWebCheckoutSuccess, rhs: PayPalWebCheckoutSuccess) -> Bool {
+    return deepEqualsPigeon(lhs.toList(), rhs.toList())  }
+  func hash(into hasher: inout Hasher) {
+    deepHashPigeon(value: toList(), hasher: &hasher)
+  }
+}
+
 private class PigeonPigeonCodecReader: FlutterStandardReader {
   override func readValue(ofType type: UInt8) -> Any? {
     switch type {
     case 129:
       return PayPalWebCheckoutRequest.fromList(self.readValue() as! [Any?])
+    case 130:
+      return PayPalWebCheckoutSuccess.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
     }
@@ -172,6 +209,9 @@ private class PigeonPigeonCodecWriter: FlutterStandardWriter {
   override func writeValue(_ value: Any) {
     if let value = value as? PayPalWebCheckoutRequest {
       super.writeByte(129)
+      super.writeValue(value.toList())
+    } else if let value = value as? PayPalWebCheckoutSuccess {
+      super.writeByte(130)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)
@@ -239,7 +279,7 @@ class PayPalHostApiSetup {
 }
 /// Generated protocol from Pigeon that represents Flutter messages that can be called from Swift.
 protocol PayPalFlutterApiProtocol {
-  func onPayPalResult(completion: @escaping (Result<Void, PigeonError>) -> Void)
+  func onPayPalResult(result resultArg: PayPalWebCheckoutResult, completion: @escaping (Result<Void, PigeonError>) -> Void)
 }
 class PayPalFlutterApi: PayPalFlutterApiProtocol {
   private let binaryMessenger: FlutterBinaryMessenger
@@ -251,10 +291,10 @@ class PayPalFlutterApi: PayPalFlutterApiProtocol {
   var codec: PigeonPigeonCodec {
     return PigeonPigeonCodec.shared
   }
-  func onPayPalResult(completion: @escaping (Result<Void, PigeonError>) -> Void) {
+  func onPayPalResult(result resultArg: PayPalWebCheckoutResult, completion: @escaping (Result<Void, PigeonError>) -> Void) {
     let channelName: String = "dev.flutter.pigeon.paypal_flutter.PayPalFlutterApi.onPayPalResult\(messageChannelSuffix)"
     let channel = FlutterBasicMessageChannel(name: channelName, binaryMessenger: binaryMessenger, codec: codec)
-    channel.sendMessage(nil) { response in
+    channel.sendMessage([resultArg] as [Any?]) { response in
       guard let listResponse = response as? [Any?] else {
         completion(.failure(createConnectionError(withChannelName: channelName)))
         return
