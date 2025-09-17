@@ -1,24 +1,31 @@
-import 'paypal_flutter_platform_interface.dart';
-import 'paypal_web_checkout_request.dart';
+import 'pigeon.dart';
+export 'pigeon.dart';
 
-export 'paypal_web_checkout_request.dart';
+// Ref: https://stackoverflow.com/a/26749379
+typedef PayPalResultCallback = void Function(String message);
 
-class PayPalClient {
+class PayPalClient implements PayPalFlutterApi {
+  PayPalHostApi hostApi = PayPalHostApi();
+  PayPalResultCallback? callback;
+
   Future<void> configure(String clientId) {
-    return PaypalFlutterPlatform.instance.configure(clientId);
+    // TODO: move to initializer if possible
+    PayPalFlutterApi.setUp(this);
+    return hostApi.configure(clientId);
   }
 
   Future<void> launchPayPal(PayPalWebCheckoutRequest request) {
-    return PaypalFlutterPlatform.instance.launchPayPal(request);
+    return hostApi.launchPayPal(request);
   }
 
-  void setListener(void Function(String value) callback) {
-    PaypalFlutterPlatform.instance.setListener(callback);
+  void setCallback(PayPalResultCallback callback) {
+    this.callback = callback;
   }
-}
 
-class PaypalFlutter {
-  Future<String?> getPlatformVersion() {
-    return PaypalFlutterPlatform.instance.getPlatformVersion();
+  @override
+  void onPayPalResult() {
+    callback?.call(
+      "Hola from the SDK! This method is proxied by the SDK from the native layer",
+    );
   }
 }

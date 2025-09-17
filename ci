@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+command_name="$1"
+
+function print_usage {
+cat <<EOF
+Usage: $0 <command>
+
+Commands:
+pigeon  Generate Dart, Kotlin, and Swift definitions from Pigeon files
+EOF
+}
+
+case $command_name in
+  pigeon)
+    # Ref: https://tonyowen.medium.com/flutter-native-commun-with-pigeon-a6d9256bb3ca
+    dart run pigeon \
+      --input pigeons/pay_pal_host_api.dart \
+      --dart_out lib/pigeon.dart \
+      --swift_out ios/paypal_flutter/Sources/paypal_flutter/Pigeon.swift \
+      --kotlin_out android/src/main/kotlin/com/paypal/paypal_flutter/Pigeon.kt \
+      --kotlin_package "com.paypal.flutter.android"
+    ;;
+  *)
+    print_usage
+    exit 1
+    ;;
+esac
