@@ -1,5 +1,5 @@
 import 'pigeon.dart';
-export 'pigeon.dart';
+export 'pigeon.dart' hide PayPalHostApi, PayPalFlutterApi;
 
 // Ref: https://stackoverflow.com/a/26749379
 typedef PayPalResultCallback = void Function(String message);
